@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-DOTFILES="$HOME/dotfiles"
+DOTFILES="$HOME/.dotfiles"
 LIST="$DOTFILES/files.txt"
 
 while IFS= read -r file || [ -n "$file" ]; do

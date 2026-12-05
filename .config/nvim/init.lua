@@ -31,6 +31,9 @@ vim.opt.signcolumn = "yes"
 -- color column --
 vim.opt.colorcolumn = "80"
 
+-- clipboard 
+vim.opt.clipboard = "unnamedplus"
+
 -- Opens help files with a vertical split -- 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {'help', 'man'},

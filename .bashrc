@@ -19,8 +19,12 @@ fi
 ### Alias ###
 alias ls='ls --color=auto'
 alias vim='nvim'
+# xbps QoL
 alias xi='sudo xbps-install'
 alias xq='xbps-query'
+# dwm QoL
+alias cdwm="nvim ~/.suckless/dwm/config.h"
+alias mdwm="cd ~/.suckless/dwm; sudo make clean install; cd -"
 
 ### fzf hook ###
 command -v fzf &>/dev/null && eval "$(fzf --bash)"
@@ -40,6 +44,15 @@ export LESS_TERMCAP_ZV=$'\e[75m'
 export LESS_TERMCAP_ZO=$'\e[73m'
 export LESS_TERMCAP_ZW=$'\e[75m'
 export MANPAGER='less'
+
+### ssh keys ###
+if ! pgrep -u "$USER" ssh-agent > /dev/null; then
+  ssh-agent -t 1h > "$HOME/.ssh/ssh-agent.env"
+fi
+
+if [[ ! "$SSH_AUTH_SOCK" ]]; then
+  source "$HOME/.ssh/ssh-agent.env" > /dev/null
+fi
 
 ### Prompt ###
 if [[ -r /usr/share/git/git-prompt.sh ]]; then 
